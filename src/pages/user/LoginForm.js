@@ -1,9 +1,12 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { Button, Form } from "react-bootstrap";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { login } from "../../store";
 
 const LoginForm = (props) => {
+  const dispatch = useDispatch(); // reducer 호출
   const navigate = useNavigate();
 
   const [user, setUser] = useState({
@@ -22,11 +25,14 @@ const LoginForm = (props) => {
           "Content-Type": "application/json",
         },
       });
-      navigate("/");
       console.log(response);
+
       let jwt = response.headers.authorization;
-      console.log(jwt);
       localStorage.setItem("jwt", jwt);
+
+      dispatch(login(jwt));
+
+      navigate("/");
     } catch (error) {
       // console.log(error);
       alert(error.response.data.msg);
